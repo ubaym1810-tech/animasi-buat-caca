@@ -1,0 +1,532 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Good Morning Caca</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  font-family:Georgia,serif;
+  background:#100e25;
+  color:white;
+}
+
+.scene{
+  position:relative;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(
+    180deg,
+    #171532 0%,
+    #54365f 48%,
+    #e88d9b 78%,
+    #ffc78f 100%
+  );
+}
+
+/* BINTANG */
+
+.stars{
+  position:absolute;
+  inset:0;
+}
+
+.star{
+  position:absolute;
+  width:3px;
+  height:3px;
+  border-radius:50%;
+  background:white;
+  box-shadow:0 0 10px white;
+  animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+  from{opacity:.2;transform:scale(.7)}
+  to{opacity:1;transform:scale(1.5)}
+}
+
+/* MATAHARI */
+
+.sun{
+  position:absolute;
+  width:180px;
+  height:180px;
+  border-radius:50%;
+  background:linear-gradient(#fff2bc,#ffb36f);
+  box-shadow:0 0 70px #ffc078;
+  bottom:-180px;
+  transition:bottom 8s ease;
+}
+
+body.started .sun{
+  bottom:22%;
+}
+
+/* AWAN */
+
+.cloud{
+  position:absolute;
+  width:180px;
+  height:55px;
+  background:#ffffff28;
+  border-radius:50px;
+  filter:blur(9px);
+  animation:cloudMove 22s linear infinite;
+}
+
+.cloud:nth-child(1){
+  top:20%;
+  left:-200px;
+}
+
+.cloud:nth-child(2){
+  top:37%;
+  left:-250px;
+  animation-delay:8s;
+}
+
+@keyframes cloudMove{
+  to{transform:translateX(130vw)}
+}
+
+/* CAHAYA */
+
+.glow{
+  position:absolute;
+  width:300px;
+  height:300px;
+  border-radius:50%;
+  background:#ffd6a530;
+  filter:blur(70px);
+  bottom:5%;
+  opacity:0;
+  transition:opacity 5s;
+}
+
+body.started .glow{
+  opacity:1;
+}
+
+/* KONTEN */
+
+.content{
+  position:relative;
+  z-index:5;
+  width:90%;
+  text-align:center;
+}
+
+.small-title{
+  font-family:Arial,sans-serif;
+  letter-spacing:6px;
+  font-size:11px;
+  color:#ffe6d0;
+  opacity:0;
+  transform:translateY(20px);
+  transition:all 2s;
+}
+
+.main-title{
+  font-size:clamp(35px,10vw,65px);
+  font-weight:normal;
+  line-height:1.2;
+  margin:20px 0;
+  opacity:0;
+  transform:scale(.6);
+  transition:all 2s ease;
+  text-shadow:0 0 25px #ffdfbd;
+}
+
+.caca{
+  display:block;
+  font-size:clamp(45px,13vw,80px);
+  font-style:italic;
+  color:#ffe2cb;
+  text-shadow:0 0 25px #ffb5ba;
+  opacity:0;
+  transform:translateY(40px);
+  transition:all 2s ease;
+}
+
+.message{
+  font-family:Arial,sans-serif;
+  font-size:15px;
+  line-height:1.8;
+  color:#fff0e9;
+  margin-top:28px;
+  opacity:0;
+  transform:translateY(20px);
+  transition:all 2s ease;
+}
+
+.line{
+  width:0;
+  height:1px;
+  background:#ffe2c7;
+  margin:20px auto;
+  transition:width 2s;
+}
+
+body.started .small-title{
+  opacity:1;
+  transform:translateY(0);
+  transition-delay:2s;
+}
+
+body.started .main-title{
+  opacity:1;
+  transform:scale(1);
+  transition-delay:4s;
+}
+
+body.started .caca{
+  opacity:1;
+  transform:translateY(0);
+  transition-delay:6s;
+}
+
+body.started .line{
+  width:130px;
+  transition-delay:7s;
+}
+
+body.started .message{
+  opacity:1;
+  transform:translateY(0);
+  transition-delay:8s;
+}
+
+/* BUNGA */
+
+.petal{
+  position:absolute;
+  top:-30px;
+  color:#ffd5df;
+  font-size:20px;
+  animation:fall linear infinite;
+  z-index:3;
+  pointer-events:none;
+}
+
+@keyframes fall{
+  0%{
+    transform:translateY(-30px) rotate(0deg);
+    opacity:0;
+  }
+  15%{opacity:1}
+  100%{
+    transform:translateY(110vh) rotate(500deg);
+    opacity:0;
+  }
+}
+
+/* TOMBOL */
+
+.start-screen{
+  position:absolute;
+  inset:0;
+  z-index:20;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  background:#100e25;
+  transition:opacity 1.5s;
+}
+
+.start-screen.hide{
+  opacity:0;
+  pointer-events:none;
+}
+
+.start-screen h2{
+  font-size:28px;
+  font-weight:normal;
+  letter-spacing:3px;
+  margin-bottom:15px;
+}
+
+.start-screen p{
+  font-family:Arial,sans-serif;
+  font-size:12px;
+  color:#d9c6df;
+  margin-bottom:30px;
+}
+
+.start-btn{
+  border:1px solid #f4c9ce;
+  background:linear-gradient(120deg,#d68da7,#a77ac1);
+  color:white;
+  padding:15px 35px;
+  border-radius:40px;
+  font-size:12px;
+  letter-spacing:3px;
+  cursor:pointer;
+  box-shadow:0 0 25px #e6a1c755;
+}
+
+.music-btn{
+  position:absolute;
+  z-index:10;
+  bottom:25px;
+  right:20px;
+  border:1px solid #ffffff55;
+  background:#ffffff20;
+  color:white;
+  padding:10px 15px;
+  border-radius:30px;
+  font-size:11px;
+  display:none;
+}
+
+.credit{
+  position:absolute;
+  z-index:5;
+  bottom:28px;
+  left:0;
+  width:100%;
+  text-align:center;
+  font-family:Arial,sans-serif;
+  font-size:10px;
+  letter-spacing:3px;
+  color:#ffffff9c;
+  opacity:0;
+  transition:opacity 2s;
+}
+
+body.started .credit{
+  opacity:1;
+  transition-delay:10s;
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+
+  <div class="stars" id="stars"></div>
+
+  <div class="cloud"></div>
+  <div class="cloud"></div>
+
+  <div class="sun"></div>
+  <div class="glow"></div>
+
+  <div class="content">
+    <div class="small-title">
+      A BEAUTIFUL MORNING
+    </div>
+
+    <div class="main-title">
+      SELAMAT PAGI
+    </div>
+
+    <span class="caca">Caca ♡</span>
+
+    <div class="line"></div>
+
+    <div class="message">
+      Semoga harimu indah hari ini.<br>
+      Semoga setiap langkahmu dipenuhi<br>
+      kebahagiaan dan senyuman.
+    </div>
+  </div>
+
+  <div class="credit">
+    MADE WITH LOVE
+  </div>
+
+  <button class="music-btn" id="musicBtn">
+    ♪ MUSIC ON
+  </button>
+
+</div>
+
+<div class="start-screen" id="startScreen">
+  <h2>GOOD MORNING</h2>
+  <p>A LITTLE MORNING SURPRISE FOR CACA</p>
+  <button class="start-btn" id="startBtn">
+    MULAI CINEMATIC ✦
+  </button>
+</div>
+
+<script>
+
+/* MEMBUAT BINTANG */
+
+const stars = document.getElementById("stars");
+
+for(let i=0;i<65;i++){
+  const star=document.createElement("div");
+  star.className="star";
+  star.style.left=Math.random()*100+"%";
+  star.style.top=Math.random()*75+"%";
+  star.style.animationDelay=Math.random()*3+"s";
+  stars.appendChild(star);
+}
+
+/* KELopak BUNGA */
+
+function createPetal(){
+  const petal=document.createElement("div");
+  petal.className="petal";
+  petal.textContent="✿";
+
+  petal.style.left=Math.random()*100+"%";
+  petal.style.animationDuration=(6+Math.random()*7)+"s";
+  petal.style.fontSize=(12+Math.random()*17)+"px";
+
+  document.querySelector(".scene").appendChild(petal);
+
+  setTimeout(()=>petal.remove(),14000);
+}
+
+/* MUSIK PIANO ORIGINAL */
+
+let audioContext=null;
+let musicTimer=null;
+let musicPlaying=false;
+let noteIndex=0;
+
+const melody=[
+  [261.63,329.63,392.00],
+  [293.66,349.23,440.00],
+  [261.63,329.63,392.00],
+  [220.00,293.66,349.23],
+  [261.63,329.63,392.00],
+  [196.00,261.63,329.63],
+  [220.00,293.66,349.23],
+  [261.63,329.63,392.00]
+];
+/**
+ * @param {number} frequency
+ * @param {number} time
+ * @param {number} duration
+ */
+function playNote(frequency,time,duration){
+
+  if(!audioContext)return;
+
+  const oscillator=audioContext.createOscillator();
+  const gain=audioContext.createGain();
+
+  oscillator.type="sine";
+  oscillator.frequency.value=frequency;
+
+  gain.gain.setValueAtTime(0.0001,time);
+  gain.gain.linearRampToValueAtTime(0.10,time+0.08);
+  gain.gain.exponentialRampToValueAtTime(
+    0.0001,time+duration
+  );
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+
+  oscillator.start(time);
+  oscillator.stop(time+duration);
+}
+
+function playMusic(){
+
+  if(!audioContext)return;
+
+  const chord=melody[noteIndex%melody.length];
+  const now=audioContext.currentTime;
+
+  chord.forEach((frequency,index)=>{
+    playNote(frequency,now+index*0.04,2.2);
+  });
+
+  playNote(chord[0]*2,now,1.5);
+
+  noteIndex++;
+}
+
+async function startMusic(){
+
+  if(!audioContext){
+    const AudioContextClass=
+      window.AudioContext||window.webkitAudioContext;
+
+    if(!AudioContextClass)return;
+
+    audioContext=new AudioContextClass();
+  }
+
+  await audioContext.resume();
+
+  if(musicPlaying)return;
+
+  musicPlaying=true;
+  playMusic();
+
+  musicTimer=setInterval(playMusic,2200);
+
+  document.getElementById("musicBtn").textContent="♪ MUSIC ON";
+}
+
+function stopMusic(){
+
+  musicPlaying=false;
+
+  clearInterval(musicTimer);
+
+  if(audioContext){
+    audioContext.suspend();
+  }
+
+  document.getElementById("musicBtn").textContent="♪ MUSIC OFF";
+}
+
+/* MULAI CINEMATIC */
+
+document.getElementById("startBtn").addEventListener("click",async()=>{
+
+  document.body.classList.add("started");
+
+  document.getElementById("startScreen").classList.add("hide");
+
+  document.getElementById("musicBtn").style.display="block";
+
+  await startMusic();
+
+  setInterval(createPetal,700);
+
+  for(let i=0;i<10;i++){
+    setTimeout(createPetal,i*300);
+  }
+
+});
+
+/* TOMBOL MUSIK */
+
+document.getElementById("musicBtn").addEventListener("click",async()=>{
+
+  if(musicPlaying){
+    stopMusic();
+  }else{
+    await startMusic();
+  }
+
+});
+
+</script>
+
+</body>
+</html>
